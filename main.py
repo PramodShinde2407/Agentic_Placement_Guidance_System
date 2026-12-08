@@ -26,6 +26,26 @@ from backend.routes.chat_history import router as chat_history_router
 from backend.routes.analytics import router as analytics_router
 from backend.routes.analytics import router as analytics_router
 from backend.routes.recommendation import router as recommendation_router
+from fastapi.middleware.cors import CORSMiddleware
+from backend.models.base import Base
+from backend.models import announcement  # Ensures announcements table is created
+from backend.routes import announcement as announcement_routes
+
+
+
+
+from backend.models.base import Base
+
+# Import all models so SQLAlchemy registers their tables in Base.metadata
+from backend.models import (
+    user, student, role, skill, student_skill, company,
+    placement, role_skill, company_visit, eligibility_rule,
+    application, interview_round, oa_question,
+    interview_experience, project, resume, chat_history
+)
+
+# Create all tables in PostgreSQL if they do not exist yet
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
 
@@ -52,6 +72,16 @@ def test_db():
         "database": row[0],
         "user": row[1]
     }
+# Add to main.py right after `app = FastAPI()`
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.include_router(student_router)
 app.include_router(role_router)
@@ -75,3 +105,4 @@ app.include_router(chat_history_router)
 app.include_router(analytics_router)
 app.include_router(analytics_router)
 app.include_router(recommendation_router)
+app.include_router(announcement_routes.router)

@@ -1,0 +1,676 @@
+{
+  "summary": {
+    "Precision@3": 0.6333,
+    "Recall@3": 90.0,
+    "Answer_F1 (%)": 43.21,
+    "Hallucination_Rate (%)": 0.0,
+    "Avg_Tokens_Per_Query": 499.8,
+    "T_miss_Mean (s)": 1.1506,
+    "T_miss_P99 (s)": 1.9172,
+    "T_hit_Mean (s)": 0.0189,
+    "Cache_Hit_Ratio (%)": 10.0,
+    "Latency_Speedup_S": 1.11
+  },
+  "logs": [
+    {
+      "pass": "uncached",
+      "id": "Q01",
+      "query": "What is the CTC breakdown and minimum CGPA required for Microsoft SDE-1?",
+      "answer": "Based on the placement documents provided, here are the details for Microsoft:\n\n*   **CTC Breakdown:** \n    *   Total CTC: 51.03 LPA\n    *   Base: 16.5 LPA\n    *   Joining Bonus: 5 LPA\n    *   Stock Units: 29.53 LPA (vested over 4 years)\n    *(Source: 01_Microsoft_Campus_Drive_2025.pdf)*\n\n*   **Minimum CGPA Required:** 8.0/10 with zero active backlogs.\n    *(Source: 01_Microsoft_Campus_Drive_2025.pdf)*",
+      "cache_hit": false,
+      "latency_sec": 1.9543,
+      "prompt_tokens": 425,
+      "completion_tokens": 146,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "02_Oracle_Cloud_Infrastructure_JD.pdf_p1_c3",
+          "source_doc": "02_Oracle_Cloud_Infrastructure_JD.pdf",
+          "page": 1,
+          "rerank_score": 1.5206,
+          "snippet": "CTC: 19.8 LPA (Fixed: 15.2 LPA + Relocation & Bonus). Eligibility Criteria Eligible Branches: CE, IT, E&TC.; Minimum CGPA: 7.5/10. No gap years exceeding 1 year between 12th and B.E."
+        },
+        {
+          "chunk_id": "01_Microsoft_Campus_Drive_2025.pdf_p1_c3",
+          "source_doc": "01_Microsoft_Campus_Drive_2025.pdf",
+          "page": 1,
+          "rerank_score": 1.073,
+          "snippet": "CTC: 51.03 LPA (Base: 16.5 LPA, Joining Bonus: 5 LPA, Stock Units: 29.53 LPA vested over 4 years). Eligibility Criteria Branches Eligible: Computer Engineering (CE), Information Technology (IT), Electronics & Telecommunication (E&TC;). Minimum CGPA: 8.0/10 with zero active backlogs."
+        },
+        {
+          "chunk_id": "01_Microsoft_Campus_Drive_2025.pdf_p1_c4",
+          "source_doc": "01_Microsoft_Campus_Drive_2025.pdf",
+          "page": 1,
+          "rerank_score": 0.275,
+          "snippet": "Eligibility Criteria Branches Eligible: Computer Engineering (CE), Information Technology (IT), Electronics & Telecommunication (E&TC;). Minimum CGPA: 8.0/10 with zero active backlogs. 10th and 12th minimum percentage: 80%."
+        }
+      ]
+    },
+    {
+      "pass": "uncached",
+      "id": "Q02",
+      "query": "What technical topics and past questions are asked in Oracle Cloud Infrastructure interviews?",
+      "answer": "Based on the provided placement documents, candidates interviewing for Oracle Cloud Infrastructure (OCI) are evaluated heavily on the following technical topics and past interview questions:\n\n**Technical Focus Areas:**\n* **System Design:** Load balancers, consistent hashing, and database sharding (*Source: 02_Oracle_Cloud_Infrastructure_JD.pdf*).\n* **Computer Networks:** TCP/IP, DNS, and HTTP/3 (*Source: 02_Oracle_Cloud_Infrastructure_JD.pdf*).\n* **Linux internals** (*Source: 02_Oracle_Cloud_Infrastructure_JD.pdf*).\n\n**Past Interview Questions:**\n* Design a rate limiter for a distributed API gateway (*Source: 02_Oracle_Cloud_Infrastructure_JD.pdf*).",
+      "cache_hit": false,
+      "latency_sec": 0.9618,
+      "prompt_tokens": 350,
+      "completion_tokens": 163,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "02_Oracle_Cloud_Infrastructure_JD.pdf_p1_c6",
+          "source_doc": "02_Oracle_Cloud_Infrastructure_JD.pdf",
+          "page": 1,
+          "rerank_score": 2.6052,
+          "snippet": "Technical Focus Areas Candidates are evaluated heavily on System Design (load balancers, consistent hashing, database sharding), Computer Networks (TCP/IP, DNS, HTTP/3), and Linux internals. Past Interview Questions 1. Design a rate limiter for a distributed API gateway."
+        },
+        {
+          "chunk_id": "02_Oracle_Cloud_Infrastructure_JD.pdf_p1_c5",
+          "source_doc": "02_Oracle_Cloud_Infrastructure_JD.pdf",
+          "page": 1,
+          "rerank_score": 1.9016,
+          "snippet": "No gap years exceeding 1 year between 12th and B.E. Technical Focus Areas Candidates are evaluated heavily on System Design (load balancers, consistent hashing, database sharding), Computer Networks (TCP/IP, DNS, HTTP/3), and Linux internals. Past Interview Questions 1."
+        },
+        {
+          "chunk_id": "02_Oracle_Cloud_Infrastructure_JD.pdf_p1_c0",
+          "source_doc": "02_Oracle_Cloud_Infrastructure_JD.pdf",
+          "page": 1,
+          "rerank_score": 0.2922,
+          "snippet": "Oracle Cloud Infrastructure (OCI) - Job Description & Hiring Policy Role Overview Position: Member of Technical Staff (MTS). Location: Bengaluru / Pune."
+        }
+      ]
+    },
+    {
+      "pass": "uncached",
+      "id": "Q03",
+      "query": "What is the 1.5x CTC upgrade rule in the TPO placement policy?",
+      "answer": "Based on the provided TPO Campus Placement Policy Manual, the 1.5x CTC upgrade rule states that once a student secures a full-time offer in a Dream Company, they are generally barred from sitting for other Dream companies; however, they remain eligible to upgrade to a Super Dream Company if the new offer provides at least 1.5x of their current CTC [11_TPO_Campus_Placement_Policy_Manual.pdf_p1_c4, 11_TPO_Campus_Placement_Policy_Manual.pdf_p1_c5].",
+      "cache_hit": false,
+      "latency_sec": 1.3694,
+      "prompt_tokens": 456,
+      "completion_tokens": 121,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "11_TPO_Campus_Placement_Policy_Manual.pdf_p1_c4",
+          "source_doc": "11_TPO_Campus_Placement_Policy_Manual.pdf",
+          "page": 1,
+          "rerank_score": 5.9108,
+          "snippet": "One-Student-One-Offer Rule Once a student secures a full-time offer in a Dream Company, they are barred from sitting for other Dream companies. However, they remain eligible to upgrade to a Super Dream Company offering at least 1.5x of their current CTC. Attendance & Discipline Students registering for a pre-placement talk (PPT) and failing to attend the online test without prior TPO approval will be blacklisted for the next 3 consecutive company drives.."
+        },
+        {
+          "chunk_id": "11_TPO_Campus_Placement_Policy_Manual.pdf_p1_c5",
+          "source_doc": "11_TPO_Campus_Placement_Policy_Manual.pdf",
+          "page": 1,
+          "rerank_score": 5.3466,
+          "snippet": "However, they remain eligible to upgrade to a Super Dream Company offering at least 1.5x of their current CTC. Attendance & Discipline Students registering for a pre-placement talk (PPT) and failing to attend the online test without prior TPO approval will be blacklisted for the next 3 consecutive company drives.."
+        },
+        {
+          "chunk_id": "11_TPO_Campus_Placement_Policy_Manual.pdf_p1_c1",
+          "source_doc": "11_TPO_Campus_Placement_Policy_Manual.pdf",
+          "page": 1,
+          "rerank_score": 3.3352,
+          "snippet": "Training & Placement Office (TPO) - Student Placement Policy Rules Tier Classification Policy Category 1 (Mass Recruiter): CTC < 6.0 LPA. Category 2 (Dream Company): CTC 6.0 LPA to 14.99 LPA. Category 3 (Super Dream Company): CTC >= 15.0 LPA."
+        }
+      ]
+    },
+    {
+      "pass": "uncached",
+      "id": "Q04",
+      "query": "What internship stipend and CTC does NVIDIA offer, and what CGPA is needed?",
+      "answer": "Based on the placement documents provided:\n\n* **Internship Stipend:** NVIDIA offers an internship stipend of **85,000 INR/month** (Source: `04_NVIDIA_Systems_Software_Intern_FTE.pdf`).\n* **CTC:** The provided records do not contain information regarding the CTC offered by NVIDIA.\n* **Minimum CGPA:** A minimum CGPA of **8.2/10** is required (Source: `04_NVIDIA_Systems_Software_Intern_FTE.pdf`).",
+      "cache_hit": false,
+      "latency_sec": 1.5418,
+      "prompt_tokens": 388,
+      "completion_tokens": 115,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "04_NVIDIA_Systems_Software_Intern_FTE.pdf_p1_c3",
+          "source_doc": "04_NVIDIA_Systems_Software_Intern_FTE.pdf",
+          "page": 1,
+          "rerank_score": 2.1443,
+          "snippet": "Internship Stipend: 85,000 INR/month. Eligibility Criteria Branches: CE, IT, E&TC.; Minimum CGPA: 8.2/10. Strong background in C/C++, Computer Architecture, and Parallel Programming (CUDA) preferred."
+        },
+        {
+          "chunk_id": "04_NVIDIA_Systems_Software_Intern_FTE.pdf_p1_c2",
+          "source_doc": "04_NVIDIA_Systems_Software_Intern_FTE.pdf",
+          "page": 1,
+          "rerank_score": -0.831,
+          "snippet": "Location: Pune / Bengaluru. Internship Stipend: 85,000 INR/month. Eligibility Criteria Branches: CE, IT, E&TC.; Minimum CGPA: 8.2/10."
+        },
+        {
+          "chunk_id": "02_Oracle_Cloud_Infrastructure_JD.pdf_p1_c3",
+          "source_doc": "02_Oracle_Cloud_Infrastructure_JD.pdf",
+          "page": 1,
+          "rerank_score": -4.1482,
+          "snippet": "CTC: 19.8 LPA (Fixed: 15.2 LPA + Relocation & Bonus). Eligibility Criteria Eligible Branches: CE, IT, E&TC.; Minimum CGPA: 7.5/10. No gap years exceeding 1 year between 12th and B.E."
+        }
+      ]
+    },
+    {
+      "pass": "uncached",
+      "id": "Q05",
+      "query": "Which branches are eligible for PhonePe and what happens in Round 1?",
+      "answer": "Based on the provided placement documents, the records do not contain information regarding PhonePe.",
+      "cache_hit": false,
+      "latency_sec": 0.8418,
+      "prompt_tokens": 418,
+      "completion_tokens": 17,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "01_Microsoft_Campus_Drive_2025.pdf_p1_c3",
+          "source_doc": "01_Microsoft_Campus_Drive_2025.pdf",
+          "page": 1,
+          "rerank_score": -6.9669,
+          "snippet": "CTC: 51.03 LPA (Base: 16.5 LPA, Joining Bonus: 5 LPA, Stock Units: 29.53 LPA vested over 4 years). Eligibility Criteria Branches Eligible: Computer Engineering (CE), Information Technology (IT), Electronics & Telecommunication (E&TC;). Minimum CGPA: 8.0/10 with zero active backlogs."
+        },
+        {
+          "chunk_id": "06_Deutsche_Bank_Technology_Centre.pdf_p1_c2",
+          "source_doc": "06_Deutsche_Bank_Technology_Centre.pdf",
+          "page": 1,
+          "rerank_score": -7.6057,
+          "snippet": "Location: Pune / Bengaluru. Eligibility Branches: CE, IT, E&TC.; Minimum CGPA: 7.5/10. Minimum 70% in 10th and 12th."
+        },
+        {
+          "chunk_id": "01_Microsoft_Campus_Drive_2025.pdf_p1_c2",
+          "source_doc": "01_Microsoft_Campus_Drive_2025.pdf",
+          "page": 1,
+          "rerank_score": -7.653,
+          "snippet": "Location: Hyderabad / Bengaluru. CTC: 51.03 LPA (Base: 16.5 LPA, Joining Bonus: 5 LPA, Stock Units: 29.53 LPA vested over 4 years). Eligibility Criteria Branches Eligible: Computer Engineering (CE), Information Technology (IT), Electronics & Telecommunication (E&TC;)."
+        }
+      ]
+    },
+    {
+      "pass": "uncached",
+      "id": "Q06",
+      "query": "What are the compensation tiers for TCS Prime, Digital, and Ninja?",
+      "answer": "Based on the provided documents, the compensation tier for TCS Prime is:\n* **TCS Prime:** 9.09 LPA (UG) / 11.5 LPA (PG) *(Source: 07_TCS_Digital_Prime_Policy_2025.pdf)*\n\nThe provided records do not contain compensation information for TCS Digital or TCS Ninja.",
+      "cache_hit": false,
+      "latency_sec": 0.913,
+      "prompt_tokens": 394,
+      "completion_tokens": 79,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "07_TCS_Digital_Prime_Policy_2025.pdf_p1_c0",
+          "source_doc": "07_TCS_Digital_Prime_Policy_2025.pdf",
+          "page": 1,
+          "rerank_score": 5.561,
+          "snippet": "Tata Consultancy Services (TCS) - NQT Prime & Digital Hiring Policy Tiers & Compensation TCS Prime: 9.09 LPA (UG) / 11.5 LPA (PG). Eligibility Rules Open to all branches."
+        },
+        {
+          "chunk_id": "01_Microsoft_Campus_Drive_2025.pdf_p1_c3",
+          "source_doc": "01_Microsoft_Campus_Drive_2025.pdf",
+          "page": 1,
+          "rerank_score": -8.8435,
+          "snippet": "CTC: 51.03 LPA (Base: 16.5 LPA, Joining Bonus: 5 LPA, Stock Units: 29.53 LPA vested over 4 years). Eligibility Criteria Branches Eligible: Computer Engineering (CE), Information Technology (IT), Electronics & Telecommunication (E&TC;). Minimum CGPA: 8.0/10 with zero active backlogs."
+        },
+        {
+          "chunk_id": "05_PhonePe_Backend_SDE_Drive.pdf_p1_c0",
+          "source_doc": "05_PhonePe_Backend_SDE_Drive.pdf",
+          "page": 1,
+          "rerank_score": -10.0419,
+          "snippet": "PhonePe - Software Engineer Recruitment Guidelines Compensation & Location Role: Software Engineer (Backend). CTC: 33.0 LPA (Base: 22 LPA + ESOPs)."
+        }
+      ]
+    },
+    {
+      "pass": "uncached",
+      "id": "Q07",
+      "query": "What questions were asked to the E&TC alumni during the Oracle OCI interview?",
+      "answer": "Based on the provided placement documents, during the Oracle OCI interview, the alumni was asked to:\n\n* Write SQL queries using window functions (`RANK`, `DENSE_RANK`).\n* Explain the TCP 3-way handshake and congestion control. \n\n*(Source: `09_Alumni_Interview_Experience_Oracle_2024.pdf`, page 1)*",
+      "cache_hit": false,
+      "latency_sec": 0.8686,
+      "prompt_tokens": 432,
+      "completion_tokens": 80,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "09_Alumni_Interview_Experience_Oracle_2024.pdf_p1_c0",
+          "source_doc": "09_Alumni_Interview_Experience_Oracle_2024.pdf",
+          "page": 1,
+          "rerank_score": 2.5838,
+          "snippet": "Alumni Placement Experience - Oracle OCI (Batch of 2024) Candidate Profile Branch: Electronics & Telecommunication (E&TC;). Key Skills: C++, Python, Linux, Computer Networks, SQL."
+        },
+        {
+          "chunk_id": "09_Alumni_Interview_Experience_Oracle_2024.pdf_p1_c2",
+          "source_doc": "09_Alumni_Interview_Experience_Oracle_2024.pdf",
+          "page": 1,
+          "rerank_score": -0.3405,
+          "snippet": "Key Skills: C++, Python, Linux, Computer Networks, SQL. Interview Breakdown Despite being from E&TC;, the panel focused 70% on core CS fundamentals. Asked to write SQL queries using window functions (RANK, DENSE_RANK) and explain TCP 3-way handshake and congestion control."
+        },
+        {
+          "chunk_id": "09_Alumni_Interview_Experience_Oracle_2024.pdf_p1_c3",
+          "source_doc": "09_Alumni_Interview_Experience_Oracle_2024.pdf",
+          "page": 1,
+          "rerank_score": -0.7493,
+          "snippet": "Interview Breakdown Despite being from E&TC;, the panel focused 70% on core CS fundamentals. Asked to write SQL queries using window functions (RANK, DENSE_RANK) and explain TCP 3-way handshake and congestion control. Preparation Advice Practice top 150 LeetCode problems, revise Operating Systems deadlocks/paging, and prepare clear architectural diagrams for every project listed on your resume.."
+        }
+      ]
+    },
+    {
+      "pass": "uncached",
+      "id": "Q08",
+      "query": "What is the penalty for missing an online test after registering for a pre-placement talk?",
+      "answer": "Based on the placement documents, students who register for a pre-placement talk (PPT) and fail to attend the online test without prior TPO approval will be blacklisted for the next 3 consecutive company drives (Source: *11_TPO_Campus_Placement_Policy_Manual.pdf*, p. 1).",
+      "cache_hit": false,
+      "latency_sec": 1.2626,
+      "prompt_tokens": 396,
+      "completion_tokens": 67,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "11_TPO_Campus_Placement_Policy_Manual.pdf_p1_c5",
+          "source_doc": "11_TPO_Campus_Placement_Policy_Manual.pdf",
+          "page": 1,
+          "rerank_score": 3.2561,
+          "snippet": "However, they remain eligible to upgrade to a Super Dream Company offering at least 1.5x of their current CTC. Attendance & Discipline Students registering for a pre-placement talk (PPT) and failing to attend the online test without prior TPO approval will be blacklisted for the next 3 consecutive company drives.."
+        },
+        {
+          "chunk_id": "06_Deutsche_Bank_Technology_Centre.pdf_p1_c4",
+          "source_doc": "06_Deutsche_Bank_Technology_Centre.pdf",
+          "page": 1,
+          "rerank_score": -8.8817,
+          "snippet": "Minimum 70% in 10th and 12th. Assessment & Interviews Online test on HackerEarth (3 medium-hard coding questions). Two technical rounds covering Java 17 features, microservices, SQL query optimization, and behavioral fit.."
+        },
+        {
+          "chunk_id": "01_Microsoft_Campus_Drive_2025.pdf_p1_c6",
+          "source_doc": "01_Microsoft_Campus_Drive_2025.pdf",
+          "page": 1,
+          "rerank_score": -10.3642,
+          "snippet": "10th and 12th minimum percentage: 80%. Selection Process Round 1: Online Coding Assessment on Codility (2 DSA problems in 90 minutes focusing on Dynamic Programming and Graphs). Round 2: Technical Interview 1 (Data Structures, Algorithms, OS)."
+        }
+      ]
+    },
+    {
+      "pass": "uncached",
+      "id": "Q09",
+      "query": "What are the core technical skill benchmarks recommended for product company roles?",
+      "answer": "Based on the provided placement documents, the core skill benchmarks for product roles include:\n\n* **Data Structures & Algorithms:** A minimum of 250+ problems solved, as stated in [12_Resume_Building_and_Skill_Gap_Guidelines.pdf_p1_c3].",
+      "cache_hit": false,
+      "latency_sec": 0.7292,
+      "prompt_tokens": 396,
+      "completion_tokens": 62,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "12_Resume_Building_and_Skill_Gap_Guidelines.pdf_p1_c3",
+          "source_doc": "12_Resume_Building_and_Skill_Gap_Guidelines.pdf",
+          "page": 1,
+          "rerank_score": 6.9113,
+          "snippet": "Quantify project impact using metrics (e.g., 'Reduced API response latency by 45% using Redis caching'). Core Skill Benchmarks for Product Roles 1. Data Structures & Algorithms (minimum 250+ problems solved)."
+        },
+        {
+          "chunk_id": "02_Oracle_Cloud_Infrastructure_JD.pdf_p1_c5",
+          "source_doc": "02_Oracle_Cloud_Infrastructure_JD.pdf",
+          "page": 1,
+          "rerank_score": -6.885,
+          "snippet": "No gap years exceeding 1 year between 12th and B.E. Technical Focus Areas Candidates are evaluated heavily on System Design (load balancers, consistent hashing, database sharding), Computer Networks (TCP/IP, DNS, HTTP/3), and Linux internals. Past Interview Questions 1."
+        },
+        {
+          "chunk_id": "09_Alumni_Interview_Experience_Oracle_2024.pdf_p1_c2",
+          "source_doc": "09_Alumni_Interview_Experience_Oracle_2024.pdf",
+          "page": 1,
+          "rerank_score": -7.0259,
+          "snippet": "Key Skills: C++, Python, Linux, Computer Networks, SQL. Interview Breakdown Despite being from E&TC;, the panel focused 70% on core CS fundamentals. Asked to write SQL queries using window functions (RANK, DENSE_RANK) and explain TCP 3-way handshake and congestion control."
+        }
+      ]
+    },
+    {
+      "pass": "uncached",
+      "id": "Q10",
+      "query": "What is Barclays BA3 CTC in Pune and how many dead backlogs are permitted?",
+      "answer": "Based on the provided placement documents:\n\n* **CTC:** The CTC for the BA3 Graduate Technology Analyst role in Pune is **14.5 LPA** (Fixed: 12.0 LPA + Performance Bonus) (*Source: 03_Barclays_Graduate_Analyst_2025.pdf*).\n* **Backlog Rules:** A maximum of **1 dead backlog** is allowed, with zero live backlogs at the time of application (*Source: 03_Barclays_Graduate_Analyst_2025.pdf*).",
+      "cache_hit": false,
+      "latency_sec": 1.063,
+      "prompt_tokens": 372,
+      "completion_tokens": 121,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "03_Barclays_Graduate_Analyst_2025.pdf_p1_c1",
+          "source_doc": "03_Barclays_Graduate_Analyst_2025.pdf",
+          "page": 1,
+          "rerank_score": 1.5313,
+          "snippet": "Barclays Global Service Centre - Campus Recruitment Notice Role & Package Role: BA3 Graduate Technology Analyst. Location: Pune (Kharadi). CTC: 14.5 LPA (Fixed: 12.0 LPA + Performance Bonus)."
+        },
+        {
+          "chunk_id": "03_Barclays_Graduate_Analyst_2025.pdf_p1_c0",
+          "source_doc": "03_Barclays_Graduate_Analyst_2025.pdf",
+          "page": 1,
+          "rerank_score": -1.4863,
+          "snippet": "Barclays Global Service Centre - Campus Recruitment Notice Role & Package Role: BA3 Graduate Technology Analyst. Location: Pune (Kharadi)."
+        },
+        {
+          "chunk_id": "03_Barclays_Graduate_Analyst_2025.pdf_p1_c4",
+          "source_doc": "03_Barclays_Graduate_Analyst_2025.pdf",
+          "page": 1,
+          "rerank_score": -1.9629,
+          "snippet": "Eligibility Rules Open to all engineering branches (CE, IT, E&TC;). Maximum 1 dead backlog allowed; zero live backlogs at the time of application. Selection Rounds Stage 1: Online Aptitude + Python/Java MCQs + 2 Coding Questions."
+        }
+      ]
+    },
+    {
+      "pass": "cached_paraphrase",
+      "id": "Q01",
+      "query": "Tell me Microsoft's salary package details and minimum CGPA cutoff for SDE-1.",
+      "answer": "Based on the provided placement documents:\n\n* **Minimum CGPA Cutoff:** The minimum CGPA requirement for the Software Engineer (SDE-1) role at Microsoft is **8.0/10** with zero active backlogs (`01_Microsoft_Campus_Drive_2025.pdf`).\n* **Salary Package Details:** The provided placement records do not contain the salary package details for Microsoft.",
+      "cache_hit": false,
+      "latency_sec": 1.5793,
+      "prompt_tokens": 377,
+      "completion_tokens": 86,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "01_Microsoft_Campus_Drive_2025.pdf_p1_c0",
+          "source_doc": "01_Microsoft_Campus_Drive_2025.pdf",
+          "page": 1,
+          "rerank_score": -2.885,
+          "snippet": "Microsoft India - Campus Recruitment Brochure (2025-26) Role & Compensation Position: Software Engineer (SDE-1). Location: Hyderabad / Bengaluru."
+        },
+        {
+          "chunk_id": "01_Microsoft_Campus_Drive_2025.pdf_p1_c4",
+          "source_doc": "01_Microsoft_Campus_Drive_2025.pdf",
+          "page": 1,
+          "rerank_score": -2.9471,
+          "snippet": "Eligibility Criteria Branches Eligible: Computer Engineering (CE), Information Technology (IT), Electronics & Telecommunication (E&TC;). Minimum CGPA: 8.0/10 with zero active backlogs. 10th and 12th minimum percentage: 80%."
+        },
+        {
+          "chunk_id": "02_Oracle_Cloud_Infrastructure_JD.pdf_p1_c3",
+          "source_doc": "02_Oracle_Cloud_Infrastructure_JD.pdf",
+          "page": 1,
+          "rerank_score": -3.3742,
+          "snippet": "CTC: 19.8 LPA (Fixed: 15.2 LPA + Relocation & Bonus). Eligibility Criteria Eligible Branches: CE, IT, E&TC.; Minimum CGPA: 7.5/10. No gap years exceeding 1 year between 12th and B.E."
+        }
+      ]
+    },
+    {
+      "pass": "cached_paraphrase",
+      "id": "Q02",
+      "query": "Which system design subjects and previous interview questions does Oracle OCI focus on?",
+      "answer": "Based on the provided placement documents, Oracle OCI focuses on the following system design subjects and previous interview questions:\n\n* **Technical Focus / System Design Subjects:** Candidates are evaluated heavily on System Design, specifically focusing on **load balancers, consistent hashing, and database sharding** (*02_Oracle_Cloud_Infrastructure_JD.pdf*).\n* **Previous Interview Questions:** The provided records do not contain specific details for the past interview questions (the document cuts off after \"1.\") (*02_Oracle_Cloud_Infrastructure_JD.pdf*).",
+      "cache_hit": false,
+      "latency_sec": 1.0159,
+      "prompt_tokens": 399,
+      "completion_tokens": 115,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "09_Alumni_Interview_Experience_Oracle_2024.pdf_p1_c1",
+          "source_doc": "09_Alumni_Interview_Experience_Oracle_2024.pdf",
+          "page": 1,
+          "rerank_score": 2.6819,
+          "snippet": "Alumni Placement Experience - Oracle OCI (Batch of 2024) Candidate Profile Branch: Electronics & Telecommunication (E&TC;). Key Skills: C++, Python, Linux, Computer Networks, SQL. Interview Breakdown Despite being from E&TC;, the panel focused 70% on core CS fundamentals."
+        },
+        {
+          "chunk_id": "02_Oracle_Cloud_Infrastructure_JD.pdf_p1_c5",
+          "source_doc": "02_Oracle_Cloud_Infrastructure_JD.pdf",
+          "page": 1,
+          "rerank_score": 2.2654,
+          "snippet": "No gap years exceeding 1 year between 12th and B.E. Technical Focus Areas Candidates are evaluated heavily on System Design (load balancers, consistent hashing, database sharding), Computer Networks (TCP/IP, DNS, HTTP/3), and Linux internals. Past Interview Questions 1."
+        },
+        {
+          "chunk_id": "09_Alumni_Interview_Experience_Oracle_2024.pdf_p1_c0",
+          "source_doc": "09_Alumni_Interview_Experience_Oracle_2024.pdf",
+          "page": 1,
+          "rerank_score": -0.5367,
+          "snippet": "Alumni Placement Experience - Oracle OCI (Batch of 2024) Candidate Profile Branch: Electronics & Telecommunication (E&TC;). Key Skills: C++, Python, Linux, Computer Networks, SQL."
+        }
+      ]
+    },
+    {
+      "pass": "cached_paraphrase",
+      "id": "Q03",
+      "query": "Explain the TPO rule for upgrading from a Dream company offer to a Super Dream company.",
+      "answer": "Based on the institutional placement documents, the TPO rule regarding upgrading from a Dream company offer to a Super Dream company is as follows:\n\nOnce a student secures a full-time offer in a Dream Company, they are barred from sitting for other Dream companies. However, they remain eligible to upgrade to a Super Dream Company, provided the Super Dream Company offers at least 1.5x of their current CTC (*11_TPO_Campus_Placement_Policy_Manual.pdf*, p.1).\n\n**Source:** *11_TPO_Campus_Placement_Policy_Manual.pdf* (p.1)",
+      "cache_hit": false,
+      "latency_sec": 1.2864,
+      "prompt_tokens": 459,
+      "completion_tokens": 129,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "11_TPO_Campus_Placement_Policy_Manual.pdf_p1_c4",
+          "source_doc": "11_TPO_Campus_Placement_Policy_Manual.pdf",
+          "page": 1,
+          "rerank_score": 7.2661,
+          "snippet": "One-Student-One-Offer Rule Once a student secures a full-time offer in a Dream Company, they are barred from sitting for other Dream companies. However, they remain eligible to upgrade to a Super Dream Company offering at least 1.5x of their current CTC. Attendance & Discipline Students registering for a pre-placement talk (PPT) and failing to attend the online test without prior TPO approval will be blacklisted for the next 3 consecutive company drives.."
+        },
+        {
+          "chunk_id": "11_TPO_Campus_Placement_Policy_Manual.pdf_p1_c3",
+          "source_doc": "11_TPO_Campus_Placement_Policy_Manual.pdf",
+          "page": 1,
+          "rerank_score": 6.3795,
+          "snippet": "Category 3 (Super Dream Company): CTC >= 15.0 LPA. One-Student-One-Offer Rule Once a student secures a full-time offer in a Dream Company, they are barred from sitting for other Dream companies. However, they remain eligible to upgrade to a Super Dream Company offering at least 1.5x of their current CTC."
+        },
+        {
+          "chunk_id": "11_TPO_Campus_Placement_Policy_Manual.pdf_p1_c5",
+          "source_doc": "11_TPO_Campus_Placement_Policy_Manual.pdf",
+          "page": 1,
+          "rerank_score": 6.0791,
+          "snippet": "However, they remain eligible to upgrade to a Super Dream Company offering at least 1.5x of their current CTC. Attendance & Discipline Students registering for a pre-placement talk (PPT) and failing to attend the online test without prior TPO approval will be blacklisted for the next 3 consecutive company drives.."
+        }
+      ]
+    },
+    {
+      "pass": "cached_paraphrase",
+      "id": "Q04",
+      "query": "Give me NVIDIA's monthly internship stipend, full-time CTC, and CGPA eligibility.",
+      "answer": "Based on the placement documents provided:\n\n* **Internship Stipend:** NVIDIA offers an internship stipend of **85,000 INR/month** (Source: `04_NVIDIA_Systems_Software_Intern_FTE.pdf`).\n* **CTC:** The provided records do not contain information regarding the CTC offered by NVIDIA.\n* **Minimum CGPA:** A minimum CGPA of **8.2/10** is required (Source: `04_NVIDIA_Systems_Software_Intern_FTE.pdf`).",
+      "cache_hit": true,
+      "latency_sec": 0.0189,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "04_NVIDIA_Systems_Software_Intern_FTE.pdf_p1_c3",
+          "source_doc": "04_NVIDIA_Systems_Software_Intern_FTE.pdf",
+          "page": 1,
+          "rerank_score": 2.1443,
+          "snippet": "Internship Stipend: 85,000 INR/month. Eligibility Criteria Branches: CE, IT, E&TC.; Minimum CGPA: 8.2/10. Strong background in C/C++, Computer Architecture, and Parallel Programming (CUDA) preferred."
+        },
+        {
+          "chunk_id": "04_NVIDIA_Systems_Software_Intern_FTE.pdf_p1_c2",
+          "source_doc": "04_NVIDIA_Systems_Software_Intern_FTE.pdf",
+          "page": 1,
+          "rerank_score": -0.831,
+          "snippet": "Location: Pune / Bengaluru. Internship Stipend: 85,000 INR/month. Eligibility Criteria Branches: CE, IT, E&TC.; Minimum CGPA: 8.2/10."
+        },
+        {
+          "chunk_id": "02_Oracle_Cloud_Infrastructure_JD.pdf_p1_c3",
+          "source_doc": "02_Oracle_Cloud_Infrastructure_JD.pdf",
+          "page": 1,
+          "rerank_score": -4.1482,
+          "snippet": "CTC: 19.8 LPA (Fixed: 15.2 LPA + Relocation & Bonus). Eligibility Criteria Eligible Branches: CE, IT, E&TC.; Minimum CGPA: 7.5/10. No gap years exceeding 1 year between 12th and B.E."
+        }
+      ]
+    },
+    {
+      "pass": "cached_paraphrase",
+      "id": "Q05",
+      "query": "What is PhonePe's branch eligibility criteria and first-round machine coding format?",
+      "answer": "Based on the provided placement documents, the records do not contain information regarding PhonePe's branch eligibility criteria or its first-round machine coding format.",
+      "cache_hit": false,
+      "latency_sec": 0.7933,
+      "prompt_tokens": 426,
+      "completion_tokens": 30,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "01_Microsoft_Campus_Drive_2025.pdf_p1_c3",
+          "source_doc": "01_Microsoft_Campus_Drive_2025.pdf",
+          "page": 1,
+          "rerank_score": -4.133,
+          "snippet": "CTC: 51.03 LPA (Base: 16.5 LPA, Joining Bonus: 5 LPA, Stock Units: 29.53 LPA vested over 4 years). Eligibility Criteria Branches Eligible: Computer Engineering (CE), Information Technology (IT), Electronics & Telecommunication (E&TC;). Minimum CGPA: 8.0/10 with zero active backlogs."
+        },
+        {
+          "chunk_id": "02_Oracle_Cloud_Infrastructure_JD.pdf_p1_c3",
+          "source_doc": "02_Oracle_Cloud_Infrastructure_JD.pdf",
+          "page": 1,
+          "rerank_score": -5.1572,
+          "snippet": "CTC: 19.8 LPA (Fixed: 15.2 LPA + Relocation & Bonus). Eligibility Criteria Eligible Branches: CE, IT, E&TC.; Minimum CGPA: 7.5/10. No gap years exceeding 1 year between 12th and B.E."
+        },
+        {
+          "chunk_id": "04_NVIDIA_Systems_Software_Intern_FTE.pdf_p1_c3",
+          "source_doc": "04_NVIDIA_Systems_Software_Intern_FTE.pdf",
+          "page": 1,
+          "rerank_score": -5.9779,
+          "snippet": "Internship Stipend: 85,000 INR/month. Eligibility Criteria Branches: CE, IT, E&TC.; Minimum CGPA: 8.2/10. Strong background in C/C++, Computer Architecture, and Parallel Programming (CUDA) preferred."
+        }
+      ]
+    },
+    {
+      "pass": "cached_paraphrase",
+      "id": "Q06",
+      "query": "Compare the salary packages of TCS Prime, TCS Digital, and TCS Ninja roles.",
+      "answer": "Based on the provided placement documents (`07_TCS_Digital_Prime_Policy_2025.pdf`), the compensation details are as follows:\n\n* **TCS Prime:** 9.09 LPA (UG) / 11.5 LPA (PG).\n\nRegarding **TCS Digital** and **TCS Ninja** roles, the provided records do not contain information about their salary packages.",
+      "cache_hit": false,
+      "latency_sec": 1.4951,
+      "prompt_tokens": 362,
+      "completion_tokens": 86,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "07_TCS_Digital_Prime_Policy_2025.pdf_p1_c0",
+          "source_doc": "07_TCS_Digital_Prime_Policy_2025.pdf",
+          "page": 1,
+          "rerank_score": 1.1792,
+          "snippet": "Tata Consultancy Services (TCS) - NQT Prime & Digital Hiring Policy Tiers & Compensation TCS Prime: 9.09 LPA (UG) / 11.5 LPA (PG). Eligibility Rules Open to all branches."
+        },
+        {
+          "chunk_id": "06_Deutsche_Bank_Technology_Centre.pdf_p1_c0",
+          "source_doc": "06_Deutsche_Bank_Technology_Centre.pdf",
+          "page": 1,
+          "rerank_score": -8.403,
+          "snippet": "Deutsche Bank - Graduate Programme Brochure Role & Package Role: Technology Analyst. Location: Pune / Bengaluru."
+        },
+        {
+          "chunk_id": "09_Alumni_Interview_Experience_Oracle_2024.pdf_p1_c1",
+          "source_doc": "09_Alumni_Interview_Experience_Oracle_2024.pdf",
+          "page": 1,
+          "rerank_score": -8.6926,
+          "snippet": "Alumni Placement Experience - Oracle OCI (Batch of 2024) Candidate Profile Branch: Electronics & Telecommunication (E&TC;). Key Skills: C++, Python, Linux, Computer Networks, SQL. Interview Breakdown Despite being from E&TC;, the panel focused 70% on core CS fundamentals."
+        }
+      ]
+    },
+    {
+      "pass": "cached_paraphrase",
+      "id": "Q07",
+      "query": "Share the Oracle interview experience and SQL/networking questions faced by the 2024 E&TC alumni.",
+      "answer": "Based on the provided placement records, here are the details regarding the Oracle interview experience for the 2024 E&TC alumnus:\n\n* **Interview Breakdown:** Despite the candidate being from the E&TC branch, the panel focused 70% of the interview on core CS fundamentals (`09_Alumni_Interview_Experience_Oracle_2024.pdf_p1_c1`).\n* **Key Skills Possessed by the Candidate:** C++, Python, Linux, Computer Networks, and SQL (`09_Alumni_Interview_Experience_Oracle_2024.pdf_p1_c0`).\n\nPlease note that the provided documents do not contain the specific, detailed SQL or networking interview questions asked during the session; they only mention that Computer Networks and SQL were part of the candidate's key skills and that core CS fundamentals were heavily emphasized (`09_Alumni_Interview_Experience_Oracle_2024.pdf_p1_c0`, `09_Alumni_Interview_Experience_Oracle_2024.pdf_p1_c1`).",
+      "cache_hit": false,
+      "latency_sec": 10.2029,
+      "prompt_tokens": 400,
+      "completion_tokens": 234,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "09_Alumni_Interview_Experience_Oracle_2024.pdf_p1_c1",
+          "source_doc": "09_Alumni_Interview_Experience_Oracle_2024.pdf",
+          "page": 1,
+          "rerank_score": 5.6996,
+          "snippet": "Alumni Placement Experience - Oracle OCI (Batch of 2024) Candidate Profile Branch: Electronics & Telecommunication (E&TC;). Key Skills: C++, Python, Linux, Computer Networks, SQL. Interview Breakdown Despite being from E&TC;, the panel focused 70% on core CS fundamentals."
+        },
+        {
+          "chunk_id": "09_Alumni_Interview_Experience_Oracle_2024.pdf_p1_c0",
+          "source_doc": "09_Alumni_Interview_Experience_Oracle_2024.pdf",
+          "page": 1,
+          "rerank_score": 4.8641,
+          "snippet": "Alumni Placement Experience - Oracle OCI (Batch of 2024) Candidate Profile Branch: Electronics & Telecommunication (E&TC;). Key Skills: C++, Python, Linux, Computer Networks, SQL."
+        },
+        {
+          "chunk_id": "08_Alumni_Interview_Experience_Microsoft_2024.pdf_p1_c0",
+          "source_doc": "08_Alumni_Interview_Experience_Microsoft_2024.pdf",
+          "page": 1,
+          "rerank_score": -1.3502,
+          "snippet": "Alumni Placement Experience - Microsoft SDE-1 (Batch of 2024) Candidate Profile Branch: Information Technology. Key Resume Projects: Distributed Key-Value Store in Go, Full-Stack Placement Portal."
+        }
+      ]
+    },
+    {
+      "pass": "cached_paraphrase",
+      "id": "Q08",
+      "query": "What happens if a student registers for a PPT and skips the company test without approval?",
+      "answer": "Based on the TPO Campus Placement Policy Manual (`11_TPO_Campus_Placement_Policy_Manual.pdf`, p.1), if a student registers for a pre-placement talk (PPT) and fails to attend the online test without prior TPO approval, they will be blacklisted for the next 3 consecutive company drives.",
+      "cache_hit": false,
+      "latency_sec": 10.2437,
+      "prompt_tokens": 458,
+      "completion_tokens": 70,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "11_TPO_Campus_Placement_Policy_Manual.pdf_p1_c5",
+          "source_doc": "11_TPO_Campus_Placement_Policy_Manual.pdf",
+          "page": 1,
+          "rerank_score": 3.7091,
+          "snippet": "However, they remain eligible to upgrade to a Super Dream Company offering at least 1.5x of their current CTC. Attendance & Discipline Students registering for a pre-placement talk (PPT) and failing to attend the online test without prior TPO approval will be blacklisted for the next 3 consecutive company drives.."
+        },
+        {
+          "chunk_id": "11_TPO_Campus_Placement_Policy_Manual.pdf_p1_c4",
+          "source_doc": "11_TPO_Campus_Placement_Policy_Manual.pdf",
+          "page": 1,
+          "rerank_score": 2.6764,
+          "snippet": "One-Student-One-Offer Rule Once a student secures a full-time offer in a Dream Company, they are barred from sitting for other Dream companies. However, they remain eligible to upgrade to a Super Dream Company offering at least 1.5x of their current CTC. Attendance & Discipline Students registering for a pre-placement talk (PPT) and failing to attend the online test without prior TPO approval will be blacklisted for the next 3 consecutive company drives.."
+        },
+        {
+          "chunk_id": "11_TPO_Campus_Placement_Policy_Manual.pdf_p1_c3",
+          "source_doc": "11_TPO_Campus_Placement_Policy_Manual.pdf",
+          "page": 1,
+          "rerank_score": -8.76,
+          "snippet": "Category 3 (Super Dream Company): CTC >= 15.0 LPA. One-Student-One-Offer Rule Once a student secures a full-time offer in a Dream Company, they are barred from sitting for other Dream companies. However, they remain eligible to upgrade to a Super Dream Company offering at least 1.5x of their current CTC."
+        }
+      ]
+    },
+    {
+      "pass": "cached_paraphrase",
+      "id": "Q09",
+      "query": "List the essential DSA, backend, database, and cloud skills needed for product-based placements.",
+      "answer": "Based on the provided placement documents, the essential skills needed for product-based placements include:\n\n* **Data Structures & Algorithms (DSA):** A minimum of 250+ problems solved (*12_Resume_Building_and_Skill_Gap_Guidelines.pdf*).\n* **Backend & Systems Skills:** C++, Python, and Linux (*09_Alumni_Interview_Experience_Oracle_2024.pdf*), as well as API optimization using tools like Redis caching (*12_Resume_Building_and_Skill_Gap_Guidelines.pdf*).\n* **Database Skills:** SQL (*09_Alumni_Interview_Experience_Oracle_2024.pdf*).\n* **Core CS Fundamentals:** Computer Networks (*09_Alumni_Interview_Experience_Oracle_2024.pdf*).\n\n*Note: Cloud skills are not explicitly mentioned in the provided records.*",
+      "cache_hit": false,
+      "latency_sec": 34.8648,
+      "prompt_tokens": 398,
+      "completion_tokens": 195,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "09_Alumni_Interview_Experience_Oracle_2024.pdf_p1_c0",
+          "source_doc": "09_Alumni_Interview_Experience_Oracle_2024.pdf",
+          "page": 1,
+          "rerank_score": -3.93,
+          "snippet": "Alumni Placement Experience - Oracle OCI (Batch of 2024) Candidate Profile Branch: Electronics & Telecommunication (E&TC;). Key Skills: C++, Python, Linux, Computer Networks, SQL."
+        },
+        {
+          "chunk_id": "09_Alumni_Interview_Experience_Oracle_2024.pdf_p1_c1",
+          "source_doc": "09_Alumni_Interview_Experience_Oracle_2024.pdf",
+          "page": 1,
+          "rerank_score": -4.4381,
+          "snippet": "Alumni Placement Experience - Oracle OCI (Batch of 2024) Candidate Profile Branch: Electronics & Telecommunication (E&TC;). Key Skills: C++, Python, Linux, Computer Networks, SQL. Interview Breakdown Despite being from E&TC;, the panel focused 70% on core CS fundamentals."
+        },
+        {
+          "chunk_id": "12_Resume_Building_and_Skill_Gap_Guidelines.pdf_p1_c3",
+          "source_doc": "12_Resume_Building_and_Skill_Gap_Guidelines.pdf",
+          "page": 1,
+          "rerank_score": -4.9104,
+          "snippet": "Quantify project impact using metrics (e.g., 'Reduced API response latency by 45% using Redis caching'). Core Skill Benchmarks for Product Roles 1. Data Structures & Algorithms (minimum 250+ problems solved)."
+        }
+      ]
+    },
+    {
+      "pass": "cached_paraphrase",
+      "id": "Q10",
+      "query": "Tell me the salary package and backlog rules for Barclays Graduate Technology Analyst.",
+      "answer": "Based on the provided documents, the records do not contain information regarding the salary package and backlog rules for the Barclays Graduate Technology Analyst role.",
+      "cache_hit": false,
+      "latency_sec": 1.3255,
+      "prompt_tokens": 312,
+      "completion_tokens": 27,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "03_Barclays_Graduate_Analyst_2025.pdf_p1_c0",
+          "source_doc": "03_Barclays_Graduate_Analyst_2025.pdf",
+          "page": 1,
+          "rerank_score": 1.2059,
+          "snippet": "Barclays Global Service Centre - Campus Recruitment Notice Role & Package Role: BA3 Graduate Technology Analyst. Location: Pune (Kharadi)."
+        },
+        {
+          "chunk_id": "06_Deutsche_Bank_Technology_Centre.pdf_p1_c0",
+          "source_doc": "06_Deutsche_Bank_Technology_Centre.pdf",
+          "page": 1,
+          "rerank_score": -3.9433,
+          "snippet": "Deutsche Bank - Graduate Programme Brochure Role & Package Role: Technology Analyst. Location: Pune / Bengaluru."
+        },
+        {
+          "chunk_id": "10_Alumni_Interview_Experience_Barclays_2024.pdf_p1_c6",
+          "source_doc": "10_Alumni_Interview_Experience_Barclays_2024.pdf",
+          "page": 1,
+          "rerank_score": -4.4489,
+          "snippet": "Tell me about a time you resolved a team conflict (RISES value check). Key Takeaway Barclays values structured communication and clean database normalization knowledge as much as competitive programming.."
+        }
+      ]
+    }
+  ]
+}

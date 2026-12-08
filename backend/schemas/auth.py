@@ -1,9 +1,11 @@
+from typing import Literal
 from pydantic import BaseModel, EmailStr
 
 
 class RegisterRequest(BaseModel):
     email: EmailStr
     password: str
+    role: Literal["student", "admin"] = "student"
 
 
 class LoginRequest(BaseModel):
@@ -13,7 +15,9 @@ class LoginRequest(BaseModel):
 
 class TokenResponse(BaseModel):
     access_token: str
-    token_type: str
+    token_type: str = "bearer"
+    role: str
+    email: str
 
 
 class UserResponse(BaseModel):

@@ -1,0 +1,194 @@
+{
+  "summary": {
+    "Total_Queries": 18,
+    "Tool_Selection_Accuracy_TSA (%)": 100.0,
+    "SQL_Syntactic_Execution_Rate (%)": 100.0,
+    "SQL_Execution_Accuracy_EX (%)": 91.67,
+    "End_to_End_Answer_Accuracy (%)": 83.33,
+    "Mean_Latency_SQL_Tool (s)": 6.0543,
+    "Mean_Latency_RAG_Tool (s)": 13.4195,
+    "Mean_Latency_Hybrid_Tool (s)": 15.1216
+  },
+  "logs": [
+    {
+      "id": "S01",
+      "expected_tool": "SQL_TOOL",
+      "selected_tool": "SQL_TOOL",
+      "tsa_correct": true,
+      "sql_success": true,
+      "generated_sql": "SELECT COUNT(*) FROM companies;",
+      "answer_verified": true,
+      "latency_sec": 12.2604
+    },
+    {
+      "id": "S02",
+      "expected_tool": "SQL_TOOL",
+      "selected_tool": "SQL_TOOL",
+      "tsa_correct": true,
+      "sql_success": true,
+      "generated_sql": "SELECT DISTINCT c.name AS company_name, p.package_lpa \nFROM companies c\nJOIN placements p ON c.id = p.company_id\nWHERE p.placement_type ILIKE '%Super Dream%'\nORDER BY p.package_lpa DESC;",
+      "answer_verified": true,
+      "latency_sec": 3.6298
+    },
+    {
+      "id": "S03",
+      "expected_tool": "SQL_TOOL",
+      "selected_tool": "SQL_TOOL",
+      "tsa_correct": true,
+      "sql_success": true,
+      "generated_sql": "SELECT DISTINCT c.name \nFROM companies c \nJOIN eligibility_rules e ON c.id = e.company_id \nWHERE e.min_cgpa <= 7.5",
+      "answer_verified": true,
+      "latency_sec": 4.0041
+    },
+    {
+      "id": "S04",
+      "expected_tool": "SQL_TOOL",
+      "selected_tool": "SQL_TOOL",
+      "tsa_correct": true,
+      "sql_success": true,
+      "generated_sql": "SELECT cgpa, branch, active_backlog FROM students WHERE id = 3;",
+      "answer_verified": true,
+      "latency_sec": 5.109
+    },
+    {
+      "id": "S05",
+      "expected_tool": "SQL_TOOL",
+      "selected_tool": "SQL_TOOL",
+      "tsa_correct": true,
+      "sql_success": true,
+      "generated_sql": "SELECT DISTINCT c.name \nFROM companies c\nJOIN eligibility_rules e ON c.id = e.company_id\nWHERE (e.allowed_branches ILIKE '%E&TC%' OR e.allowed_branches ILIKE '%Electronics and Telecommunication%' OR e.allowed_branches ILIKE '%All%')\n  AND (e.active_backlog = false OR e.max_backlogs = 0)",
+      "answer_verified": true,
+      "latency_sec": 4.3231
+    },
+    {
+      "id": "S06",
+      "expected_tool": "SQL_TOOL",
+      "selected_tool": "SQL_TOOL",
+      "tsa_correct": true,
+      "sql_success": true,
+      "generated_sql": "SELECT MAX(package_lpa) FROM placements",
+      "answer_verified": true,
+      "latency_sec": 6.9991
+    },
+    {
+      "id": "R01",
+      "expected_tool": "RAG_TOOL",
+      "selected_tool": "RAG_TOOL",
+      "tsa_correct": true,
+      "sql_success": null,
+      "generated_sql": null,
+      "answer_verified": true,
+      "latency_sec": 32.1096
+    },
+    {
+      "id": "R02",
+      "expected_tool": "RAG_TOOL",
+      "selected_tool": "RAG_TOOL",
+      "tsa_correct": true,
+      "sql_success": null,
+      "generated_sql": null,
+      "answer_verified": true,
+      "latency_sec": 28.5393
+    },
+    {
+      "id": "R03",
+      "expected_tool": "RAG_TOOL",
+      "selected_tool": "RAG_TOOL",
+      "tsa_correct": true,
+      "sql_success": null,
+      "generated_sql": null,
+      "answer_verified": true,
+      "latency_sec": 4.5538
+    },
+    {
+      "id": "R04",
+      "expected_tool": "RAG_TOOL",
+      "selected_tool": "RAG_TOOL",
+      "tsa_correct": true,
+      "sql_success": null,
+      "generated_sql": null,
+      "answer_verified": true,
+      "latency_sec": 6.3042
+    },
+    {
+      "id": "R05",
+      "expected_tool": "RAG_TOOL",
+      "selected_tool": "RAG_TOOL",
+      "tsa_correct": true,
+      "sql_success": null,
+      "generated_sql": null,
+      "answer_verified": false,
+      "latency_sec": 2.2934
+    },
+    {
+      "id": "R06",
+      "expected_tool": "RAG_TOOL",
+      "selected_tool": "RAG_TOOL",
+      "tsa_correct": true,
+      "sql_success": null,
+      "generated_sql": null,
+      "answer_verified": false,
+      "latency_sec": 6.7165
+    },
+    {
+      "id": "H01",
+      "expected_tool": "HYBRID_TOOL",
+      "selected_tool": "HYBRID_TOOL",
+      "tsa_correct": true,
+      "sql_success": true,
+      "generated_sql": "SELECT \n    s.cgpa, \n    s.branch,\n    er.min_cgpa,\n    er.allowed_branches,\n    er.min_10th_marks,\n    er.min_12th_marks,\n    er.max_backlogs,\n    er.active_backlog,\n    er.amcat_required,\n    er.min_amcat_score,\n    (SELECT string_agg(DISTINCT ir.round_name, ' -> ' ORDER BY ir.round_name) \n     FROM interview_rounds ir \n     JOIN applications a ON ir.application_id = a.id \n     JOIN companies c ON a.company_id = c.id \n     WHERE c.name ILIKE '%Microsoft%') as interview_rounds_summary\nFROM students s\nCROSS JOIN companies comp\nLEFT JOIN eligibility_rules er ON er.company_id = comp.id\nWHERE s.id = 3 AND comp.name ILIKE '%Microsoft%';",
+      "answer_verified": true,
+      "latency_sec": 6.3748
+    },
+    {
+      "id": "H02",
+      "expected_tool": "HYBRID_TOOL",
+      "selected_tool": "HYBRID_TOOL",
+      "tsa_correct": true,
+      "sql_success": true,
+      "generated_sql": "SELECT  \n    c.name AS company_name,\n    s.cgpa AS student_cgpa,\n    e.min_cgpa,\n    s.marks_10th AS student_10th,\n    e.min_10th_marks,\n    s.marks_12th AS student_12th,\n    e.min_12th_marks,\n    s.branch AS student_branch,\n    e.allowed_branches,\n    s.active_backlog AS student_active_backlog,\n    e.active_backlog AS rule_active_backlog,\n    s.passive_backlog AS student_passive_backlog,\n    e.passive_backlog AS rule_passive_backlog,\n    s.graduation_year AS student_graduation_year,\n    e.graduation_year AS rule_graduation_year,\n    s.amcat_score AS student_amcat_score,\n    e.amcat_required,\n    e.min_amcat_score,\n    p.package_lpa AS stipend_or_package,\n    p.placement_type,\n    CASE \n        WHEN (e.min_cgpa IS NULL OR s.cgpa >= e.min_cgpa)\n         AND (e.min_10th_marks IS NULL OR s.marks_10th >= e.min_10th_marks)\n         AND (e.min_12th_marks IS NULL OR s.marks_12th >= e.min_12th_marks)\n         AND (e.graduation_year IS NULL OR s.graduation_year = e.graduation_year)\n         AND (e.allowed_branches IS NULL OR e.allowed_branches ILIKE '%' || s.branch || '%')\n         AND (e.active_backlog IS NULL OR (NOT s.active_backlog OR e.active_backlog = s.active_backlog))\n         AND (NOT COALESCE(e.amcat_required, false) OR (s.amcat_score >= COALESCE(e.min_amcat_score, 0)))\n        THEN 'Eligible'\n        ELSE 'Not Eligible'\n    END AS eligibility_status\nFROM companies c\nJOIN eligibility_rules e ON c.id = e.company_id\nCROSS JOIN students s\nLEFT JOIN placements p ON p.company_id = c.id AND p.student_id = s.id\nWHERE c.name ILIKE '%NVIDIA%' AND s.id = 3;",
+      "answer_verified": true,
+      "latency_sec": 12.2264
+    },
+    {
+      "id": "H03",
+      "expected_tool": "HYBRID_TOOL",
+      "selected_tool": "HYBRID_TOOL",
+      "tsa_correct": true,
+      "sql_success": true,
+      "generated_sql": "SELECT \n    c.name AS company_name, \n    p.package_lpa, \n    p.placement_type, \n    p.placement_year\nFROM placements p\nJOIN companies c ON p.company_id = c.id\nWHERE c.name ILIKE '%Barclays%';",
+      "answer_verified": true,
+      "latency_sec": 11.139
+    },
+    {
+      "id": "H04",
+      "expected_tool": "HYBRID_TOOL",
+      "selected_tool": "HYBRID_TOOL",
+      "tsa_correct": true,
+      "sql_success": true,
+      "generated_sql": "SELECT \n    c.name AS company_name,\n     e.min_10th_marks,\n    e.min_12th_marks,\n    e.min_cgpa,\n    e.allowed_branches,\n    e.max_backlogs,\n    e.active_backlog,\n    e.passive_backlog,\n    e.graduation_year,\n    e.amcat_required,\n    e.min_amcat_score,\n    (SELECT ir.round_name FROM interview_rounds ir \n     JOIN applications a ON ir.application_id = a.id \n     WHERE a.company_id = c.id AND ir.round_number = 1 \n     LIMIT 1) AS round_1_name,\n    (SELECT ir.notes FROM interview_rounds ir \n     JOIN applications a ON ir.application_id = a.id \n     WHERE a.company_id = c.id AND ir.round_number = 1 \n     LIMIT 1) AS round_1_format\nFROM companies c\nJOIN eligibility_rules e ON c.id = e.company_id\nWHERE c.name ILIKE '%PhonePe%';",
+      "answer_verified": true,
+      "latency_sec": 47.4904
+    },
+    {
+      "id": "H05",
+      "expected_tool": "HYBRID_TOOL",
+      "selected_tool": "HYBRID_TOOL",
+      "tsa_correct": true,
+      "sql_success": true,
+      "generated_sql": "SELECT p.package_lpa AS ctc, er.allowed_branches, c.name AS company_name\nFROM companies c\nLEFT JOIN placements p ON c.id = p.company_id\nLEFT JOIN eligibility_rules er ON c.id = er.company_id\nWHERE c.name ILIKE '%Oracle OCI%';",
+      "answer_verified": true,
+      "latency_sec": 7.1338
+    },
+    {
+      "id": "H06",
+      "expected_tool": "HYBRID_TOOL",
+      "selected_tool": "HYBRID_TOOL",
+      "tsa_correct": true,
+      "sql_success": true,
+      "generated_sql": "SELECT      s.cgpa AS my_cgpa,\n    e.min_cgpa AS deutsche_bank_min_cgpa,\n    CASE \n        WHEN s.cgpa >= e.min_cgpa THEN 'Yes'\n        ELSE 'No'\n    END AS meets_cgpa_cutoff,\n    o.question AS hackerearth_sample_question,\n    o.topic,\n    o.difficulty,\n    o.question_type\nFROM students s\nCROSS JOIN companies c\nLEFT JOIN eligibility_rules e ON c.id = e.company_id\nLEFT JOIN oa_questions o ON c.id = o.company_id AND o.question_type ILIKE '%HackerEarth%'\nWHERE s.id = 3 \n  AND c.name ILIKE '%Deutsche Bank%'\nLIMIT 1",
+      "answer_verified": false,
+      "latency_sec": 6.3651
+    }
+  ]
+}

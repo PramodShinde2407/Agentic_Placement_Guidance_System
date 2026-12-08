@@ -46,17 +46,17 @@ def register_user(db: Session, user_data: RegisterRequest):
         user_data.password
     )
 
-    user = User(
-        email=user_data.email,
-        password_hash=hashed_password,
-        role="student"
-    )
+    new_user = User(
+     email=user_data.email,
+     hashed_password=hashed_pw,
+     role=user_data.role
+)
 
-    db.add(user)
+    db.add(new_user)
     db.commit()
-    db.refresh(user)
+    db.refresh(new_user)
 
-    return user
+    return new_user
 
 def login_user(db: Session, email: str, password: str):
 

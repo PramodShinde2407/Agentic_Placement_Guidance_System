@@ -1,3 +1,4 @@
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
@@ -52,7 +53,6 @@ def login(
     user_data: LoginRequest,
     db: Session = Depends(get_db)
 ):
-
     token = login_user(
         db,
         user_data.email,
@@ -65,9 +65,13 @@ def login(
             detail="Invalid email or password"
         )
 
+    db_user = db.query(User).filter(User.email == user_data.email).first()
+
     return {
         "access_token": token,
-        "token_type": "bearer"
+        "token_type": "bearer",
+        "role": db_user.role if db_user else "student",
+        "email": db_user.email if db_user else user_data.email
     }
     
     
