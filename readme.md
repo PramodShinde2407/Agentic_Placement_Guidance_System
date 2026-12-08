@@ -1,52 +1,43 @@
-# Agentic Placement Guidance System
+# Agentic Placement Guidance System (PlaceMentor AI)
 
-An AI-powered placement guidance system that helps students make better placement-related decisions using historical placement data, company information, eligibility criteria, required skills, and placement documents.
-
-The system combines structured data stored in PostgreSQL with unstructured placement documents processed using RAG (Retrieval-Augmented Generation) and an AI agent.
+An AI-powered institutional placement guidance platform that combines structured relational records in **PostgreSQL** with unstructured placement documents indexed in **FAISS**, orchestrated by a **Hybrid RAG + Text-to-SQL AI Agent** and delivered through a **Next.js (`shadcn/ui`)** student and TPO workspace.
 
 ---
 
-## 🚀 Project Overview
+## Project Overview
 
-The Agentic Placement Guidance System acts as an AI placement mentor for students.
+The platform provides a unified campus placement hub for both **Students** and **Training & Placement Officers (TPO Admins)**:
 
-It can provide information such as:
+### Student Workspace
+- **Hybrid AI Placement Copilot (`POST /guidance/agent-ask`):** Answers natural-language queries by dynamically routing across PostgreSQL (live CGPA/branch eligibility, company packages, placement counts) and FAISS placement PDFs (interview experiences, OA patterns, TPO rules), complete with source document citations and latency telemetry.
+- **Personal Resume & 4-Week Roadmap Studio (`POST /guidance/career-roadmap`):** Generates personalized resume critiques and 4-week preparation roadmaps tailored to a student's branch, CGPA, skills, and target roles.
+- **Live TPO Broadcast Ticker & Notice Drawer (`GET /announcements/`):** Displays pinned placement alerts, OA links, and policy circulars in real time.
+- **Campus Placement Pulse (`GET /announcements/campus-stats`):** Real-time snapshot of highest CTC, average package, registered recruiters, and Super Dream drives.
 
-- Student placement statistics
-- Company placement history
-- Average and highest salary packages
-- Companies that visited the college
-- Company eligibility criteria
-- Required skills for different roles
-- Student skill-gap analysis
-- Company and role recommendations
-- Interview preparation
-- Online Assessment (OA) preparation
-- Resume guidance
-- Placement-related questions using natural language
-- Information from placement PDFs and other documents
+### TPO Admin Console
+- **Common Student Broadcasts (`POST /announcements/`):** Publish pinned drive alerts, shortlists, and policy notices across all student sessions simultaneously.
+- **Knowledge Base Ingestion (`POST /guidance/ingest-docs`):** Upload recruitment brochures, job descriptions, and circulars directly into the 3-sentence sliding-window FAISS index.
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```text
-                    React Frontend
-                          |
-                          v
-                    FastAPI Backend
-                          |
-                          v
-                  AI Agent / Orchestrator
-                     /            \
-                    /              \
-                   v                v
-            PostgreSQL             FAISS
-          Structured Data      Unstructured Data
-                |                    |
-                |                    |
-        Student Information      Placement PDFs
-        Company Information      Interview Experiences
-        Placement Records        OA Questions
-        Skills & Roles            HR Guidelines
-        Eligibility Data          Resume Tips
+          Next.js 15 + TypeScript + Tailwind + shadcn/ui
+             (Student Workspace & TPO Admin Console)
+                                |
+                                v
+               FastAPI Backend (JWT Auth + CORS)
+                                |
+                                v
+            Hybrid Agent Orchestrator (Gemini 2.5 Flash)
+               /                |                 \
+              /                 |                  \
+             v                  v                   v
+       PostgreSQL          FAISS + Reranker    Semantic Cache
+   (Live FK Schema)      (3-Sentence Window)   (Cosine Lookup)
+          |                      |
+   - Students & Profiles   - Company Brochures & JDs
+   - Companies & Visits    - TPO Placement Policy
+   - Roles & Eligibility   - Alumni Interview Logs
+   - Placements & Offers   - Resume & Skill Guides
